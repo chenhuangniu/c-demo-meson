@@ -1,0 +1,21 @@
+name: Meson C Build
+
+on: [push, pull_request]  # 每次推送或PR都触发
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+      
+      - name: 安装依赖（Meson、GCC）
+        run: sudo apt-get update && sudo apt-get install -y meson gcc
+      
+      - name: 构建项目
+        run: |
+          meson setup builddir
+          meson compile -C builddir
+      
+      - name: 运行程序
+        run: ./builddir/c-demo
